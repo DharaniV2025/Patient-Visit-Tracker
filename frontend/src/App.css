@@ -393,6 +393,31 @@ h3 {
     font-weight: 650;
 }
 
+.required-mark {
+    color: #bd5f55;
+    font-weight: 800;
+}
+
+.field-error {
+    color: #b44f49;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.field-hint {
+    color: #83949b;
+    font-size: 10px;
+    font-weight: 450;
+    line-height: 1.4;
+}
+
+.form-field.has-error input,
+.form-field.has-error select {
+    border-color: #d48b84;
+    background: #fffafa;
+}
+
 .form-field input,
 .form-field select,
 .form-field textarea {
@@ -443,6 +468,7 @@ h3 {
 
 .primary-button,
 .secondary-button,
+.view-button,
 .edit-button,
 .delete-button,
 .delete-confirm-button {
@@ -513,47 +539,63 @@ table {
 }
 
 .clinicians-table {
-    min-width: 900px;
+    min-width: 1050px;
 }
 
 .clinicians-table .column-id {
-    width: 16%;
+    width: 13%;
 }
 
 .clinicians-table .column-clinician {
-    width: 32%;
+    width: 18%;
 }
 
 .clinicians-table .column-specialty {
-    width: 34%;
+    width: 17%;
+}
+
+.clinicians-table .column-gender {
+    width: 9%;
+}
+
+.clinicians-table .column-mobile {
+    width: 14%;
+}
+
+.clinicians-table .column-experience {
+    width: 10%;
 }
 
 .clinicians-table .column-actions {
-    width: 18%;
+    width: 19%;
 }
 
 .patients-table {
-    min-width: 960px;
+    min-width: 1050px;
 }
 
 .patients-table .column-id {
-    width: 15%;
+    width: 14%;
 }
 
 .patients-table .column-patient {
-    width: 27%;
+    width: 22%;
 }
 
 .patients-table .column-date {
-    width: 24%;
+    width: 17%;
 }
 
 .patients-table .column-gender {
-    width: 18%;
+    width: 12%;
+}
+
+.patients-table .column-mobile {
+    width: 15%;
 }
 
 .patients-table .column-actions {
-    width: 16%;
+    width: 20%;
 }
 
 .visits-table {
@@ -561,24 +603,24 @@ table {
 }
 
 .visits-table .column-id {
-    width: 13%;
+    width: 12%;
 }
 
 .visits-table .column-clinician,
 .visits-table .column-patient {
-    width: 19%;
+    width: 18%;
 }
 
 .visits-table .column-date {
-    width: 17%;
+    width: 15%;
 }
 
 .visits-table .column-notes {
-    width: 14%;
+    width: 13%;
 }
 
 .visits-table .column-actions {
-    width: 18%;
+    width: 24%;
 }
 
 thead {
@@ -700,6 +742,24 @@ tbody tr:hover {
     min-width: 0;
 }
 
+.visit-clinician-cell {
+    gap: 8px;
+}
+
+.visit-clinician-details {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+}
+
+.visit-clinician-specialty {
+    color: #36845c;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
 .avatar {
     display: inline-grid;
     width: 34px;
@@ -737,6 +797,11 @@ tbody tr:hover {
     color: #4a7d9c;
 }
 
+.contact-cell,
+.experience-cell {
+    white-space: nowrap;
+}
+
 .gender-badge {
     background: #f1f5f6;
     color: #657982;
@@ -747,6 +812,40 @@ tbody tr:hover {
     align-items: center;
     gap: 6px;
     white-space: nowrap;
+}
+
+.view-button {
+    min-height: 31px;
+    padding: 0 8px;
+    border-color: #d8ece9;
+    background: #eff8f6;
+    color: #43877e;
+    font-size: 10px;
+}
+
+.view-button:hover {
+    border-color: #c1e0da;
+    background: #e5f3f0;
+}
+
+.clinicians-table .row-actions,
+.patients-table .row-actions {
+    gap: 4px;
+}
+
+.visit-row-actions {
+    min-width: 205px;
+    flex-wrap: wrap;
+    white-space: normal;
+}
+
+.visit-row-actions > button {
+    flex: 1 1 calc(50% - 4px);
+    justify-content: center;
+    padding: 4px 6px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
 }
 
 .edit-button,
@@ -921,6 +1020,7 @@ tbody tr:hover {
     overflow-y: auto;
     padding: 29px;
     text-align: left;
+    width: min(100%, 610px);
 }
 
 .form-modal .modal-icon,
@@ -946,6 +1046,7 @@ tbody tr:hover {
 
 .form-modal-fields {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
     margin-top: 21px;
 }
@@ -958,6 +1059,69 @@ tbody tr:hover {
 .form-modal .modal-actions .primary-button,
 .form-modal .modal-actions .secondary-button {
     min-width: 120px;
+}
+
+.record-detail-modal {
+    width: min(100%, 590px);
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.record-detail-modal .modal-icon,
+.record-detail-modal .modal-eyebrow,
+.record-detail-modal h2 {
+    text-align: center;
+}
+
+.record-detail-icon {
+    background: #e8f5f2;
+    color: #398a7f;
+}
+
+.record-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 21px 0 0;
+}
+
+.record-detail-grid > div {
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #e8eff1;
+    border-radius: 10px;
+    background: #f8fbfc;
+}
+
+.record-detail-grid dt {
+    margin-bottom: 5px;
+    color: #81939a;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.record-detail-grid dd {
+    margin: 0;
+    color: #38515c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.record-detail-grid .record-detail-email {
+    grid-column: 1 / -1;
+}
+
+.record-detail-modal .modal-actions {
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.record-detail-loading {
+    padding: 26px 0 10px;
+    text-align: center;
 }
 
 .modal-close {
@@ -1317,6 +1481,15 @@ footer p span {
 
     .form-modal {
         padding: 25px 19px;
+    }
+
+    .form-modal-fields,
+    .record-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .record-detail-grid .record-detail-email {
+        grid-column: auto;
     }
 
     .modal-actions {

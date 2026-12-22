@@ -12,6 +12,7 @@ router.get('/', (req, res) => {
                 visits.id,
                 visits.clinician_id,
                 clinicians.name AS clinician_name,
+                clinicians.specialty AS clinician_specialty,
                 visits.patient_id,
                 patients.name AS patient_name,
                 visits.visit_date,
@@ -45,8 +46,8 @@ router.post('/', (req, res) => {
         }
 
         const stmt = db.prepare(`
-            INSERT INTO visits (clinician_id, patient_id, notes)
-            VALUES (?, ?, ?)
+            INSERT INTO visits (clinician_id, patient_id, visit_date, notes)
+            VALUES (?, ?, CURRENT_TIMESTAMP, ?)
         `);
 
         const result = stmt.run(
