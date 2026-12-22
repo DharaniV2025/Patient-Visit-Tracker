@@ -12,7 +12,7 @@ A full-stack healthcare dashboard for managing clinicians, patients, and patient
 
 Hospital-style IDs are display-only. API operations continue to use the original numeric database IDs.
 
-## Tech stack
+## Tech Stack
 
 - React
 - Vite
@@ -22,36 +22,43 @@ Hospital-style IDs are display-only. API operations continue to use the original
 
 ## Prerequisites
 
-- Node.js and npm
+- Node.js
+- npm
 
-## Setup and run
+## Setup and Run
 
 Run the backend and frontend in separate terminals from the project directory.
 
 ### Backend
 
-```sh
+```bash
 cd backend
 npm install
 node index.js
 ```
 
-The API listens on `http://localhost:5000`. On startup, SQLite creates the database file at `backend/patient_tracker.db` and creates the required tables if they do not already exist.
+The API listens on `http://localhost:5000`.
+
+On startup, SQLite creates the database file and required tables if they do not already exist.
 
 ### Frontend
 
-```sh
+Open another terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal, usually `http://localhost:5173`. The frontend API client is configured to use `http://localhost:5000/api`.
+Open the Vite URL shown in the terminal, usually `http://localhost:5173`.
 
-## API routes
+The frontend API client is configured to use `http://localhost:5000/api`.
 
-| Resource | Collection endpoint | Operations |
-| --- | --- | --- |
+## API Routes
+
+| Resource | Collection Endpoint | Operations |
+|---|---|---|
 | Clinicians | `/api/clinicians` | `GET`, `POST` |
 | Clinician by ID | `/api/clinicians/:id` | `PUT`, `DELETE` |
 | Patients | `/api/patients` | `GET`, `POST` |
@@ -59,13 +66,34 @@ Open the Vite URL shown in the terminal, usually `http://localhost:5173`. The fr
 | Visits | `/api/visits` | `GET`, `POST` |
 | Visit by ID | `/api/visits/:id` | `PUT`, `DELETE` |
 
-## Frontend scripts
+## Frontend Scripts
 
-Run these commands from `frontend`:
+Run these commands from the `frontend` directory.
 
-```sh
+### Development
+
+```bash
 npm run dev
+```
+
+### Production Build
+
+```bash
 npm run build
+```
+
+### Lint
+
+```bash
 npm run lint
+```
+
+### Preview Production Build
+
+```bash
 npm run preview
 ```
+
+## Repository
+
+GitHub Repository: https://github.com/DharaniV2025/Patient-Visit-Tracker
