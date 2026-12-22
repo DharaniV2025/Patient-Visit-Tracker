@@ -1,0 +1,16 @@
+node_modules/
+**/node_modules/
+
+.env
+.env.*
+!.env.example
+
+patient_tracker.db
+*.db
+*.sqlite
+*.sqlite3
+
+frontend/dist/
+backend/dist/
+
+npm-debug.log*
